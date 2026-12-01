@@ -1,19 +1,27 @@
 import type { Todo } from "../types";
 
 type TodoItemProps = {
-    todo: Todo;
+  todo: Todo;
+  onToggle: (id: number) => void;
 };
 
-export function TodoItem({ todo }: TodoItemProps) {
-    return (
-      <li>
-          <strong>{todo.title}</strong>
-          <span>{todo.completed ? "(完了)" : "(未完了)"}</span>
-          {todo.dueDate && (
-            <span style={{ color: new Date(todo.dueDate) < new Date() ? "red" : "inherit" }}>
-              期限: {todo.dueDate}
-            </span>
-          )}
-      </li>
+export function TodoItem({ todo, onToggle }: TodoItemProps) {
+  return (
+    <li>
+      <strong>{todo.title}</strong>
+      <span>{todo.completed ? "(完了)" : "(未完了)"}</span>
+      {todo.dueDate && (
+        <span
+          style={{
+            color: new Date(todo.dueDate) < new Date() ? "red" : "inherit",
+          }}
+        >
+          期限: {todo.dueDate}
+        </span>
+      )}
+      <button type="button" onClick={() => onToggle(todo.id)}>
+        {todo.completed ? "未完了に戻す" : "完了にする"}
+      </button>
+    </li>
   );
 }
